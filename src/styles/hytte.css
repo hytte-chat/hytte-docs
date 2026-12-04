@@ -60,3 +60,45 @@
 .sl-markdown-content .phones img {
 	width: min(260px, 100%);
 }
+
+/* Live release tag & GitHub star pills on the docs home page. */
+.hytte-meta-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+	margin-bottom: 1.5rem;
+}
+.hytte-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.35rem 0.8rem;
+	border-radius: 999px;
+	border: 1px solid var(--sl-color-gray-5);
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+	text-decoration: none;
+	font-size: 0.88rem;
+	font-weight: 500;
+}
+.hytte-pill:hover {
+	border-color: var(--sl-color-accent);
+	color: var(--sl-color-white);
+}
+.hytte-pill code {
+	background: transparent;
+	padding: 0;
+	color: var(--sl-color-accent);
+	font-weight: 600;
+}
+.hytte-pill-star {
+	border-color: color-mix(in srgb, var(--hytte-glow) 45%, var(--sl-color-gray-5));
+}
+.hytte-pill-star:hover {
+	border-color: var(--hytte-glow);
+}
+.hytte-star-count {
+	font-family: var(--sl-font-mono);
+	color: var(--hytte-glow);
+	font-weight: 600;
+}

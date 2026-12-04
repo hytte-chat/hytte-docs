@@ -19,6 +19,7 @@ export default defineConfig({
 			head: [
 				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.hyttechat.com/social.png' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+				{ tag: 'script', attrs: { src: '/gh-meta.js', defer: true } },
 			],
 			customCss: ['./src/styles/hytte.css'],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/hytte-chat/hytte' }],
