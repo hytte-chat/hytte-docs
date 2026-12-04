@@ -33,7 +33,7 @@ Set it behind a reverse proxy and with a named tunnel. With Let's Encrypt it def
 | Flag | Default | Meaning |
 |---|---|---|
 | `-i`, `--persist-images` | off | Upload pasted images as (encrypted) files instead of embedding them in the (encrypted) message |
-| `-g`, `--giphy-key` | `$GIPHY_API_KEY` | [Giphy API key](https://developers.giphy.com), enables `/giphy` |
+| `-g`, `--giphy-key` | `$HYTTE_GIPHY_KEY` / `$GIPHY_API_KEY` | [Giphy API key](https://developers.giphy.com), enables `/giphy` |
 
 ## Accounts
 
@@ -62,18 +62,63 @@ The account commands work on the database given by `-d`/`--db`, also while the s
 
 ## Misc
 
-| Flag | Meaning |
-|---|---|
-| `--update` | Update hytte to the latest release in place and exit |
-| `-v`, `--version` | Print the version and exit |
-| `-h`, `--help` | Show the help |
+| Flag | Default | Meaning |
+|---|---|---|
+| `--env-file` | `~/.config/hytte/env` | Env file to load (or `$XDG_CONFIG_HOME/hytte/env`; env: `HYTTE_ENV_FILE`). Pass `""` to disable. |
+| `--update` | | Update hytte to the latest release in place and exit |
+| `-v`, `--version` | | Print the version and exit |
+| `-h`, `--help` | | Show the help |
 
 ## Environment
 
-| Variable | Same as |
-|---|---|
-| `HYTTE_TUNNEL_TOKEN` | `--tunnel-token`. Prefer it, because a flag shows up in `ps`. |
-| `GIPHY_API_KEY` | `--giphy-key` |
+Every server, chat, account and TLS option can also be set via environment variables, or saved in an env file so you don't have to repeat flags and tokens on every start.
+
+### Env file (`~/.config/hytte/env`)
+
+On startup, hytte automatically loads `$XDG_CONFIG_HOME/hytte/env` if `XDG_CONFIG_HOME` is set, otherwise `~/.config/hytte/env`. If the file doesn't exist (or isn't readable, e.g. under systemd `ProtectHome=yes`), it is silently skipped.
+
+- Use `--env-file /path/to/env` or `HYTTE_ENV_FILE=/path/to/env` to load a different file (fails if the file is missing).
+- Use `--env-file ""` or `HYTTE_ENV_FILE=""` to disable env file loading.
+- Standard `KEY=VALUE` syntax: blank lines and `#` comments are ignored, optional `export ` prefixes and single/double quotes are supported, and booleans accept `true`/`false`, `1`/`0`, `yes`/`no`, `on`/`off`.
+
+**Precedence** (highest to lowest): **CLI flags** > **process environment** > **env file** > **defaults**.
+
+A full commented template is available in [`examples/env.template`](https://github.com/hytte-chat/hytte/blob/main/examples/env.template). Example `~/.config/hytte/env`:
+
+```sh
+HYTTE_BIND=127.0.0.1
+HYTTE_DOMAIN=chat.example.com
+HYTTE_TUNNEL_TOKEN=eyJh…
+GIPHY_API_KEY=your-giphy-key
+HYTTE_PERSIST_IMAGES=true
+```
+
+### Variables
+
+| Variable | Same as | Notes |
+|---|---|---|
+| `HYTTE_PORT` | `-p`, `--port` | |
+| `HYTTE_BIND` | `-b`, `--bind` | |
+| `HYTTE_DATA_DIR` | `-d`, `--data-dir` | |
+| `HYTTE_DB` | `--db` | |
+| `HYTTE_MAX_UPLOAD` | `--max-upload` | Bytes (`0` = unlimited) |
+| `HYTTE_DOMAIN` | `--domain` | |
+| `HYTTE_TUNNEL` | `-t`, `--tunnel` | Boolean |
+| `HYTTE_TUNNEL_TOKEN` | `--tunnel-token` | Prefer env/file over the flag so it stays out of `ps` |
+| `HYTTE_PERSIST_IMAGES` | `-i`, `--persist-images` | Boolean |
+| `HYTTE_GIPHY_KEY`, `GIPHY_API_KEY` | `-g`, `--giphy-key` | Both work; `HYTTE_GIPHY_KEY` wins within the same source |
+| `HYTTE_OPEN_REGISTRATION` | `-r`, `--open-registration` | Boolean; setting it locks the admin panel setting |
+| `HYTTE_REQUIRE_MFA` | `--require-mfa` | Boolean; setting it locks the admin panel setting |
+| `HYTTE_TLS` | `-s`, `--tls` | Boolean |
+| `HYTTE_CERT` | `--cert` | Requires `HYTTE_KEY` |
+| `HYTTE_KEY` | `--key` | Requires `HYTTE_CERT` |
+| `HYTTE_LETS_ENCRYPT` | `-l`, `--lets-encrypt` | Boolean; requires `HYTTE_LE_DOMAINS` |
+| `HYTTE_LE_DOMAINS` | `--le-domains` | Comma-separated |
+| `HYTTE_LE_EMAIL` | `--le-email` | |
+| `HYTTE_LE_HTTP` | `--le-http` | |
+| `HYTTE_LE_TLS` | `--le-tls` | |
+| `HYTTE_LE_STAGING` | `--le-staging` | Boolean |
+| `HYTTE_ENV_FILE` | `--env-file` | Process environment only |
 
 ## Examples
 

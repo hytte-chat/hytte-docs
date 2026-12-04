@@ -44,7 +44,17 @@ export HYTTE_TUNNEL_TOKEN=eyJh…          # the token from step 2
 hytte -b 127.0.0.1 --domain chat.example.com
 ```
 
-The token implies `--tunnel` and requires `--domain`. Pass it through the environment rather than `--tunnel-token`, so it doesn't show up in `ps`. With the [systemd package](/install/systemd/), set both in `/etc/default/hytte`:
+The token implies `--tunnel` and requires `--domain`. Pass it through the environment rather than `--tunnel-token`, so it doesn't show up in `ps`.
+
+To avoid repeating these on every start, save them in `~/.config/hytte/env` (see [Environment](/install/options/#environment)) and simply run `hytte`:
+
+```sh
+HYTTE_BIND=127.0.0.1
+HYTTE_DOMAIN=chat.example.com
+HYTTE_TUNNEL_TOKEN=eyJh…
+```
+
+With the [systemd package](/install/systemd/), set both in `/etc/default/hytte`:
 
 ```sh
 HYTTE_OPTS="-b 127.0.0.1 --domain chat.example.com"
