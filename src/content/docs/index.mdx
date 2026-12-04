@@ -1,0 +1,59 @@
+---
+title: hytte
+description: 'A warm little cabin for your team: self-hosted, end-to-end encrypted team chat in a single binary.'
+template: splash
+hero:
+  tagline: A warm little cabin for your team. Self-hosted team chat in one binary, end-to-end encrypted by default, without anyone having to think about keys.
+  image:
+    file: ../../assets/mark.svg
+  actions:
+    - text: Quick start
+      link: /start/quick-start/
+      icon: right-arrow
+    - text: Security model
+      link: /security/model/
+      variant: minimal
+    - text: GitHub
+      link: https://github.com/hytte-chat/hytte
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+![hytte in the browser: channels, a conversation with code, reactions and a thread](../../assets/screens/chat-dark.png)
+
+## What it is
+
+**hytte** (Norwegian for *cabin*) is a team chat you run yourself. One Go binary serves the web app, the WebSocket hub and a built-in SQLite database. You don't need an external database, a mail server or an account anywhere. Start it, share the link, and your team is chatting.
+
+Everything people write is **encrypted in their browser** before it reaches the server: every channel, private channel, DM and group, with every file, reaction and link preview. Nobody types a passphrase, because the login password unlocks each person's keys.
+
+```sh
+go run hyttechat.com/hytte@latest --tunnel
+```
+
+<CardGrid>
+	<Card title="Chat like you're used to" icon="comment">
+		Channels, private channels, DMs and group DMs, threads, mentions, reactions, Markdown with highlighted code, files and images, link previews and YouTube.
+	</Card>
+	<Card title="Encrypted, always" icon="seti:lock">
+		Signal-style identity keys, per-conversation keys that rotate when someone leaves, signed messages, and safety numbers to verify people.
+	</Card>
+	<Card title="One binary" icon="rocket">
+		SQLite built in, all assets embedded. Linux, macOS, Windows and FreeBSD, plus a container image, deb/rpm packages with a hardened systemd unit.
+	</Card>
+	<Card title="Online in one flag" icon="external">
+		`--tunnel` prints a public HTTPS URL with no port forwarding. Use your own domain via a named Cloudflare tunnel, Let's Encrypt or a reverse proxy.
+	</Card>
+	<Card title="Accounts done properly" icon="approve-check">
+		Invite links, authenticator apps, security keys and passkeys, backup codes, a recovery key, and an admin panel with an audit log.
+	</Card>
+	<Card title="On every device" icon="phone">
+		Installable app for phones and desktops, push notifications decrypted on the device, and search that runs on the device.
+	</Card>
+</CardGrid>
+
+:::note[Honest about the limits]
+End-to-end encryption in a web app protects against anyone who can *read* the server's data, such as a leaked database, a backup, the hosting provider or the tunnel. It can't protect against someone who controls the server and changes the JavaScript it delivers. The [security model](/security/model/) explains what is and isn't covered.
+:::

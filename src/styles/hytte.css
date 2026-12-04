@@ -1,0 +1,62 @@
+/* hytte's Nord palette on Starlight: Frost as the accent, Polar Night
+   (dark) and Snow Storm (light) as the background, Fira Code for code. */
+@font-face {
+	font-family: 'Fira Code VF';
+	src: url('/FiraCode-VF.woff2') format('woff2');
+	font-weight: 300 700;
+	font-display: swap;
+}
+:root {
+	--sl-font-mono: 'Fira Code VF', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+	--sl-color-accent-low: #2f4550;
+	--sl-color-accent: #88c0d0;
+	--sl-color-accent-high: #d4ebf2;
+	--sl-color-white: #eceff4;
+	--sl-color-gray-1: #e5e9f0;
+	--sl-color-gray-2: #d8dee9;
+	--sl-color-gray-3: #aeb6c2;
+	--sl-color-gray-4: #7b88a1;
+	--sl-color-gray-5: #4c566a;
+	--sl-color-gray-6: #3b4252;
+	--sl-color-black: #2e3440;
+	--sl-color-bg-nav: #2b303b;
+	--sl-color-bg-sidebar: #2b303b;
+	--hytte-glow: #ebcb8b;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d3deeb;
+	--sl-color-accent: #5e81ac;
+	--sl-color-accent-high: #2e3f57;
+	--sl-color-white: #2e3440;
+	--sl-color-gray-1: #3b4252;
+	--sl-color-gray-2: #434c5e;
+	--sl-color-gray-3: #4c566a;
+	--sl-color-gray-4: #7b88a1;
+	--sl-color-gray-5: #c0c8d8;
+	--sl-color-gray-6: #e5e9f0;
+	--sl-color-gray-7: #eceff4;
+	--sl-color-black: #f4f6f9;
+	--sl-color-bg-nav: #e5e9f0;
+	--sl-color-bg-sidebar: #e5e9f0;
+}
+
+/* The lit cabin window: a warm underline on the site title. */
+.site-title span {
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+/* Screenshots: a soft frame, like the cards in the app. */
+.sl-markdown-content img {
+	border-radius: 10px;
+	box-shadow: 0 0 0 1px var(--sl-color-gray-5), 0 8px 24px -12px rgba(0, 0, 0, 0.35);
+}
+/* Phone screenshots stand narrower, side by side when there are several. */
+.sl-markdown-content .phones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+.sl-markdown-content .phones img {
+	width: min(260px, 100%);
+}
