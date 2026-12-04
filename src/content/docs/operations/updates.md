@@ -12,7 +12,7 @@ hytte is a single binary with embedded web assets. Database migrations run autom
 Re-run the [install script](/install/binary/#install-script-linux-macos-freebsd) to fetch and verify the latest release, then restart hytte:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hytte-chat/hytte/main/install.sh | sh
+curl -fsSL https://hyttechat.com/install.sh | sh
 ```
 
 ## Debian / Ubuntu (`.deb`) and Fedora / RHEL (`.rpm`)

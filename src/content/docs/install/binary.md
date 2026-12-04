@@ -8,7 +8,7 @@ hytte is one static binary with everything embedded: the web app, fonts, icons a
 ## Install script (Linux, macOS, FreeBSD)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hytte-chat/hytte/main/install.sh | sh
+curl -fsSL https://hyttechat.com/install.sh | sh
 ```
 
 The script picks the right download for your OS and CPU (amd64, arm64, armv7), checks it against the release's `checksums.txt` and, if [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) is installed, verifies the signature of `checksums.txt` too. It installs to `/usr/local/bin` (with `sudo` if needed), or to `~/.local/bin` when neither root nor `sudo` is available.
@@ -21,7 +21,7 @@ The script picks the right download for your OS and CPU (amd64, arm64, armv7), c
 Prefer to read it first? It's [short](https://github.com/hytte-chat/hytte/blob/main/install.sh):
 
 ```sh
-curl -fsSLO https://raw.githubusercontent.com/hytte-chat/hytte/main/install.sh
+curl -fsSLO https://hyttechat.com/install.sh
 less install.sh && sh install.sh
 ```
 
