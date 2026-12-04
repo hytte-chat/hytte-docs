@@ -51,4 +51,4 @@ Lost everything? An admin can remove your two-factor methods (*Admin → Users*,
 
 ### Required for everyone
 
-An admin can require two-factor for all accounts (*Admin → Settings → Two-factor authentication*, or `--require-mfa`). Accounts without it must set it up right after signing in, before they can chat.
+An admin can require two-factor for all accounts (*Admin → Settings → Two-factor authentication*, or `--require-mfa`). Accounts without it are blocked from all chat, media, push and data endpoints and see only the 2FA setup screen until they enroll. Note that this policy protects an account once enrolled — until a user enrolls their own factor, anyone with their password could enroll first.

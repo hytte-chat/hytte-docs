@@ -13,18 +13,19 @@ description: Every hytte flag and environment variable.
 | `-b`, `--bind` | `0.0.0.0` | Address to bind to. Use `127.0.0.1` behind a proxy or tunnel. |
 | `-d`, `--data-dir` | `.hytte` | Directory for the database, uploads and keys. See [Data and backups](/operations/backups/). |
 | `--db` | `<data-dir>/hytte.db` | SQLite database path |
-| `--max-upload` | `52428800` (50 MiB) | Largest upload in bytes, `0` = unlimited |
+| `--max-upload` | `52428800` (50 MiB) | Largest upload in bytes (hard ceiling 250 MiB; per-user storage quota 500 MiB) |
 | `--domain` | first `--le-domains` | Stable public hostname, see [below](#--domain) |
 | `-t`, `--tunnel` | | Public HTTPS URL via a [quick tunnel](/install/tunnels/) |
-| `--tunnel-token` | `$HYTTE_TUNNEL_TOKEN` | [Named Cloudflare tunnel](/install/cloudflare-tunnel/) token. Implies `--tunnel` and needs `--domain`. |
+| `--tunnel-token` | `$HYTTE_TUNNEL_TOKEN` | [Named Cloudflare tunnel](/install/cloudflare-tunnel/) token. Implies `--tunnel` and needs `--domain`. Deprecated as a CLI flag — use `HYTTE_TUNNEL_TOKEN` or `~/.config/hytte/env`. |
+| `--trust-proxy` | off | Trust `CF-Connecting-IP` / `X-Forwarded-For` for per-IP rate limiting (implied by `--tunnel`) |
 
 ### `--domain`
 
 The hostname people use, such as `chat.example.com` (no `https://`, path or port). It:
 
 - enables **passkeys and security keys**, which are bound to a hostname (the WebAuthn relying-party ID). `localhost` works without it;
-- sets the session cookie's domain when the request comes in on that hostname;
-- is used in the contact for Web Push (VAPID).
+- enables `Secure` host-only `__Host-hytte-session` cookies and `Strict-Transport-Security` (HSTS);
+- is used for generated setup links and Web Push (VAPID).
 
 Set it behind a reverse proxy and with a named tunnel. With Let's Encrypt it defaults to the first of `--le-domains`.
 
@@ -33,7 +34,7 @@ Set it behind a reverse proxy and with a named tunnel. With Let's Encrypt it def
 | Flag | Default | Meaning |
 |---|---|---|
 | `-i`, `--persist-images` | off | Upload pasted images as (encrypted) files instead of embedding them in the (encrypted) message |
-| `-g`, `--giphy-key` | `$HYTTE_GIPHY_KEY` / `$GIPHY_API_KEY` | [Giphy API key](https://developers.giphy.com), enables `/giphy` |
+| `-g`, `--giphy-key` | `$HYTTE_GIPHY_KEY` / `$GIPHY_API_KEY` | [Giphy API key](https://developers.giphy.com), enables `/giphy` (deprecated as a CLI flag — use env/env-file) |
 
 ## Accounts
 
@@ -43,6 +44,7 @@ Set it behind a reverse proxy and with a named tunnel. With Let's Encrypt it def
 | `--require-mfa` | Every account must set up two-factor authentication. Without the flag, the admin panel decides. With it, the setting is locked. |
 | `-u`, `--create-user NAME` | Create an account, print a one-time [setup link](/admin/accounts/#setup-links) and exit |
 | `--make-admin NAME` | Make a user an admin and exit. The first account is one automatically. |
+| `--make-owner NAME` | Make a user an instance owner (and admin) and exit. The first account is one automatically. |
 | `--reset-mfa NAME` | Remove a user's two-factor methods (authenticator app, security keys, passkeys, backup codes) and exit |
 
 The account commands work on the database given by `-d`/`--db`, also while the server is running.
@@ -64,8 +66,9 @@ The account commands work on the database given by `-d`/`--db`, also while the s
 
 | Flag | Default | Meaning |
 |---|---|---|
-| `--env-file` | `~/.config/hytte/env` | Env file to load (or `$XDG_CONFIG_HOME/hytte/env`; env: `HYTTE_ENV_FILE`). Pass `""` to disable. |
-| `--update` | | Update hytte to the latest release in place and exit |
+| `--env-file` | `~/.config/hytte/env` | Env file to load (or `$XDG_CONFIG_HOME/hytte/env`; env: `HYTTE_ENV_FILE`). Pass `""` to disable. Must be mode `0600` owned by the current user on Unix. |
+| `--allow-insecure-env` | off | Override the Unix `0600`/owner check on the env file (not recommended) |
+| `--update` | | Verify Ed25519 signature and update hytte to the latest release in place and exit |
 | `-v`, `--version` | | Print the version and exit |
 | `-h`, `--help` | | Show the help |
 
@@ -79,6 +82,7 @@ On startup, hytte automatically loads `$XDG_CONFIG_HOME/hytte/env` if `XDG_CONFI
 
 - Use `--env-file /path/to/env` or `HYTTE_ENV_FILE=/path/to/env` to load a different file (fails if the file is missing).
 - Use `--env-file ""` or `HYTTE_ENV_FILE=""` to disable env file loading.
+- On Unix, the env file **must not** be readable or writable by group/others (`chmod 600 ~/.config/hytte/env`) and must be owned by the user running hytte, or startup fails closed (pass `--allow-insecure-env` only if required by your environment).
 - Standard `KEY=VALUE` syntax: blank lines and `#` comments are ignored, optional `export ` prefixes and single/double quotes are supported, and booleans accept `true`/`false`, `1`/`0`, `yes`/`no`, `on`/`off`.
 
 **Precedence** (highest to lowest): **CLI flags** > **process environment** > **env file** > **defaults**.
@@ -101,10 +105,11 @@ HYTTE_PERSIST_IMAGES=true
 | `HYTTE_BIND` | `-b`, `--bind` | |
 | `HYTTE_DATA_DIR` | `-d`, `--data-dir` | |
 | `HYTTE_DB` | `--db` | |
-| `HYTTE_MAX_UPLOAD` | `--max-upload` | Bytes (`0` = unlimited) |
+| `HYTTE_MAX_UPLOAD` | `--max-upload` | Bytes (hard ceiling 250 MiB) |
 | `HYTTE_DOMAIN` | `--domain` | |
 | `HYTTE_TUNNEL` | `-t`, `--tunnel` | Boolean |
 | `HYTTE_TUNNEL_TOKEN` | `--tunnel-token` | Prefer env/file over the flag so it stays out of `ps` |
+| `HYTTE_TRUST_PROXY` | `--trust-proxy` | Boolean |
 | `HYTTE_PERSIST_IMAGES` | `-i`, `--persist-images` | Boolean |
 | `HYTTE_GIPHY_KEY`, `GIPHY_API_KEY` | `-g`, `--giphy-key` | Both work; `HYTTE_GIPHY_KEY` wins within the same source |
 | `HYTTE_OPEN_REGISTRATION` | `-r`, `--open-registration` | Boolean; setting it locks the admin panel setting |

@@ -11,14 +11,16 @@ Because conversations are end-to-end encrypted, admins **can't read messages** f
 
 ![The Users tab in the admin panel](../../../assets/screens/admin-users.png)
 
-Lists every active, pending (*not set up*) and disabled account, with badges for **admin**, **disabled**, **not set up** and **2FA**.
+Lists every active, pending (*not set up*) and disabled account, with badges for **owner**, **admin**, **disabled**, **not set up** and **2FA**.
 
 - **Add user:** creates a pending account and produces a [one-time setup link](/admin/accounts/#setup-links).
-- **Make admin / Remove admin:** changes a user's role. You can't demote yourself or the last active admin.
-- **Setup link:** generates a 24-hour one-time link to set or reset a user's password.
-- **Reset 2FA:** removes all second factors and logs the user out.
-- **Disable / Enable:** locks an account out reversibly or restores access.
+- **Make admin / Remove admin:** changes a user's role (requires password step-up). You can't demote yourself, an owner (unless you are an owner), or the last active admin.
+- **Setup link:** generates a 24-hour one-time link to set or reset a user's password and notifies the user. Does not bypass 2FA.
+- **Reset 2FA:** removes all second factors and logs the user out (use *Settings → Two-factor authentication* for your own account).
+- **Disable / Enable:** locks an account out reversibly or restores access (disabling also marks public channels for key rotation).
 - **Delete:** permanently removes the account and its 1:1 DMs while keeping messages in shared conversations as from a deleted user.
+
+Every admin action requires confirmation, and role changes or actions targeting another admin require re-entering your password.
 
 ## Channels
 
@@ -33,6 +35,8 @@ Lists public and private channels with member counts, message counts and topics.
 ## Reports
 
 Members can report any message from its hover/long-press menu (**Report to admins**) and add a short reason. When they do, their browser sends the **decrypted text of that single message** along with the reason to the server. Admins see only what was reported, never the surrounding conversation.
+
+Because the server cannot read ciphertext, reported text is labeled **reporter-submitted (unverified)**. The server also snapshots the original encrypted envelope on the report: if the viewing admin is a member of that conversation, their browser automatically decrypts and checks the Ed25519 signature, showing a **verified against channel ciphertext** or **mismatch** badge.
 
 For each open report, an admin can:
 

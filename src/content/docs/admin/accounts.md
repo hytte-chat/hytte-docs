@@ -3,19 +3,20 @@ title: Accounts and roles
 description: Invite-only vs open sign-up, one-time setup links, admins and resetting accounts.
 ---
 
-hytte has two roles: **members** and **admins**.
+hytte has three roles: **members**, **admins** and **owners**.
 
-## The first admin
+## The first admin (owner)
 
-The **first account** created on a fresh server is automatically an admin.
+The **first account** created on a fresh server is automatically an **owner** (and admin). Regular admins cannot demote, disable, delete, reset 2FA for, or issue setup links for an owner.
 
 If you need to promote someone from the server's command line (for example, if the only admin lost access), run:
 
 ```sh
 hytte --make-admin alice
+hytte --make-owner alice   # also grants the owner role
 ```
 
-Pass `-d <data-dir>` if your data directory isn't the default `.hytte`. The command updates the database, records an entry in the audit log and exits. You can also promote or demote admins in the [admin panel](/admin/panel/#users).
+Pass `-d <data-dir>` if your data directory isn't the default `.hytte`. The command updates the database, records an entry in the audit log and exits. You can also promote or demote admins in the [admin panel](/admin/panel/#users) (role changes and actions targeting another admin require re-entering your password).
 
 A server always keeps at least one active admin: hytte won't let you demote, disable or delete the last one.
 
@@ -47,10 +48,10 @@ This prints a URL like `https://0.0.0.0:8000/auth/setup#<token>`. Replace the ho
 
 ### Resetting a forgotten password
 
-If someone forgets their password, generate a new setup link for their account in *Admin → Users → Setup link*.
+If someone forgets their password, generate a new setup link for their account in *Admin → Users → Setup link*. Issuing a setup link immediately notifies the user (via a dismissible security banner and Web Push if subscribed). If the account has two-factor authentication enrolled, the setup link **does not bypass 2FA** — the user still completes their second factor after setting the new password (use *Reset 2FA* separately if they lost both).
 
-- **With their recovery key:** they enter their [recovery key](/security/recovery-key/) on the setup page, keep their existing identity keys, and choose a new password. Contacts see no key-change warning.
-- **Without their recovery key:** they choose a new password and get a fresh identity key pair. Contacts see a *"security key changed"* warning, and online members' browsers automatically re-share keys for shared conversations.
+- **With their recovery key:** they enter their [recovery key](/security/recovery-key/) on the setup page, prove possession of their existing identity key, and choose a new password. Existing sessions are revoked; contacts see no key-change warning.
+- **Without their recovery key:** they choose a new password and get a fresh identity key pair. Contacts see a *"security key changed"* warning and **keys are not shared automatically** — a member in each conversation explicitly approves sharing either **new messages only** (rotating to a fresh epoch) or **full history**.
 
 ## Resetting two-factor authentication
 
