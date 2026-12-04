@@ -11,7 +11,7 @@ In addition to installing hytte as a [browser PWA](/use/mobile/), you can packag
 - [ABuljko/nativefier](https://github.com/ABuljko/nativefier) installed globally (or run from a local checkout):
 
 ```sh
-npm install -g github:ABuljko/nativefier
+npm install -g @ABuljko/nativefier
 ```
 
 ## Build the client
