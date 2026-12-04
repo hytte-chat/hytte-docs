@@ -7,6 +7,16 @@ hytte is a single binary with embedded web assets. Database migrations run autom
 
 **Back up your data directory first.** See [Data and backups](/operations/backups/).
 
+## Built-in self-update (`--update`)
+
+On startup, release builds check GitHub Releases in the background and log a notice if a newer version is available. To update the binary in place:
+
+```sh
+hytte --update
+```
+
+`hytte --update` downloads the latest release archive for your OS and architecture, verifies its SHA-256 checksum against `checksums.txt`, replaces the running binary atomically, and prints the release notes. Run it with `sudo` if hytte is installed in `/usr/local/bin` or `/usr/bin`, then restart the service.
+
 ## Install script
 
 Re-run the [install script](/install/binary/#install-script-linux-macos-freebsd) to fetch and verify the latest release, then restart hytte:

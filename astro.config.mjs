@@ -58,6 +58,7 @@ export default defineConfig({
 						{ label: 'Search', slug: 'use/search' },
 						{ label: 'Your profile', slug: 'use/profile' },
 						{ label: 'On your phone', slug: 'use/mobile' },
+						{ label: 'Desktop app', slug: 'use/desktop' },
 					],
 				},
 				{

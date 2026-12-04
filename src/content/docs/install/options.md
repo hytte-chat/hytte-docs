@@ -64,6 +64,7 @@ The account commands work on the database given by `-d`/`--db`, also while the s
 
 | Flag | Meaning |
 |---|---|
+| `--update` | Update hytte to the latest release in place and exit |
 | `-v`, `--version` | Print the version and exit |
 | `-h`, `--help` | Show the help |
 
