@@ -44,7 +44,7 @@ In a web app, the server (or a tunnel or proxy in the middle) delivers the JavaS
 
 Metadata isn't encrypted. The server knows:
 
-- **accounts**: usernames, profiles (full name, nickname, picture), optional admin-entered email addresses (visible only to admins, used to send setup links), roles, when accounts were created, and two-factor settings;
+- **accounts**: usernames, profiles (full name, nickname, picture), optional email addresses (visible only to the user and admins, with verification state), roles, when accounts were created, and two-factor settings;
 - **conversations**: channel names and topics, who is a member of what, who created what;
 - **activity**: who sent a message to which conversation and when, message sizes, edits and deletions, which messages are thread replies to which, how many reactions of the same (unknown) kind a message has, presence and typing, read positions;
 - **files**: sizes and upload times, but not names or types;
@@ -52,7 +52,7 @@ Metadata isn't encrypted. The server knows:
 - **GIFs**: `/giphy` search terms;
 - **network**: IP addresses and user agents;
 - **push**: that a device was woken for a conversation (the push itself has no content);
-- **invite emails (optional)**: when [SMTP](/admin/email/) is enabled, single-use 24-hour setup links and usernames transit the configured SMTP server (message content is never emailed).
+- **transactional emails (optional)**: when [SMTP](/admin/email/) is enabled, single-use 24-hour setup and email-verification links transit the configured SMTP server (message content is never emailed).
 
 Admins act on this metadata. They can delete messages and channels without reading them, and they see message content only when a member [reports](/admin/panel/#reports) a message, which sends its text.
 

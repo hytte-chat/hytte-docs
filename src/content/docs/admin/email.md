@@ -5,7 +5,7 @@ description: Optionally email one-time setup links directly from the admin panel
 
 hytte does not require a mail server — every account creation or password reset produces a copyable [one-time setup link](/admin/accounts/#setup-links). If you configure an SMTP server, hytte can also **email those setup links directly** from the admin panel when you add a user or re-issue a link.
 
-Message content stays end-to-end encrypted and is **never** sent by email. hytte only ever sends plain-text setup/invite emails (and owner-triggered SMTP test messages).
+Message content stays end-to-end encrypted and is **never** sent by email. hytte sends styled HTML emails (with a plain-text fallback) only for one-time setup/invite links, profile email verifications and owner-triggered SMTP test messages.
 
 ## How configuration works
 
@@ -58,7 +58,7 @@ If `HYTTE_SMTP_USER` (or the UI username) is empty, hytte connects without `SMTP
 
 1. **Add user** (*Admin → Users → Add user*): enter a username and an optional email address. If SMTP is active, hytte emails the 24-hour one-time setup link immediately and also displays the link so you can copy it if needed.
 2. **Resend invite / Setup link**: stored email addresses appear under the user in *Admin → Users* (visible to admins only, never to regular members). For pending accounts with an email address, **Resend invite** mints a fresh 24-hour link (invalidating the previous unused link) and emails it. For already set-up accounts, **Setup link** emails the reset link and alerts the user via an in-app security banner and Web Push.
-3. **Edit or clear email**: click **Email** on any user row in *Admin → Users* to add, change or clear their stored address. Deleting an account automatically wipes its stored email.
+3. **Edit or clear email**: click **Email** on any user row in *Admin → Users* to add, change or clear their stored address. Members can also manage their own address in **[Your menu → Profile](/use/profile/)**: completing a setup link verifies an existing address automatically, while changing an address sends a 24-hour verification email before marking it **verified**. Deleting an account automatically wipes its stored email.
 
 Delivery is **best-effort**: if the SMTP server is unreachable or rejects a message, account creation still succeeds and the admin panel warns you to copy and send the displayed link manually.
 
