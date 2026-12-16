@@ -62,6 +62,20 @@ The account commands work on the database given by `-d`/`--db`, also while the s
 | `--le-tls` | `443` | Local port for the TLS-ALPN-01 challenge |
 | `--le-staging` | | Use the Let's Encrypt staging CA for testing |
 
+## Email (SMTP)
+
+Startup defaults for [emailing setup/invite links](/admin/email/). Instance owners can configure or override all SMTP settings (including the password) directly in *Admin → Settings*; on the command line, the SMTP password has no flag (set `HYTTE_SMTP_PASS` in env/env-file or enter it in the admin panel so it stays out of `ps`).
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--smtp-host` | | SMTP server hostname |
+| `--smtp-port` | `587` (`465` for `tls`) | SMTP server port |
+| `--smtp-tls` | `starttls` | Transport encryption: `starttls`, `tls` (implicit), or `none` |
+| `--smtp-user` | | Optional SMTP authentication username (password via `HYTTE_SMTP_PASS` or Admin UI) |
+| `--smtp-from` | | Envelope and header `From` email address |
+| `--smtp-from-name` | | Optional display name for the `From` header |
+| `--smtp-enabled` | auto when host+from set | Enable emailing setup links at startup (until overridden in the admin panel) |
+
 ## Misc
 
 | Flag | Default | Meaning |
@@ -123,6 +137,14 @@ HYTTE_PERSIST_IMAGES=true
 | `HYTTE_LE_HTTP` | `--le-http` | |
 | `HYTTE_LE_TLS` | `--le-tls` | |
 | `HYTTE_LE_STAGING` | `--le-staging` | Boolean |
+| `HYTTE_SMTP_HOST` | `--smtp-host` | Default until overridden in Admin → Settings |
+| `HYTTE_SMTP_PORT` | `--smtp-port` | Default `587` (`465` when `HYTTE_SMTP_TLS=tls`) |
+| `HYTTE_SMTP_TLS` | `--smtp-tls` | `starttls`, `tls`, or `none` |
+| `HYTTE_SMTP_USER`, `HYTTE_SMTP_USERNAME` | `--smtp-user` | Optional SMTP auth username |
+| `HYTTE_SMTP_PASS`, `HYTTE_SMTP_PASSWORD` | *(env or Admin UI)* | Default SMTP auth password (no CLI flag so it stays out of `ps`; overrideable in Admin → Settings) |
+| `HYTTE_SMTP_FROM` | `--smtp-from` | Sender email address |
+| `HYTTE_SMTP_FROM_NAME` | `--smtp-from-name` | Optional sender display name |
+| `HYTTE_SMTP_ENABLED` | `--smtp-enabled` | Boolean; auto-enabled when host and From are set |
 | `HYTTE_ENV_FILE` | `--env-file` | Process environment only |
 
 ## Examples

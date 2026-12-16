@@ -13,9 +13,10 @@ Because conversations are end-to-end encrypted, admins **can't read messages** f
 
 Lists every active, pending (*not set up*) and disabled account, with badges for **owner**, **admin**, **disabled**, **not set up** and **2FA**.
 
-- **Add user:** creates a pending account and produces a [one-time setup link](/admin/accounts/#setup-links).
+- **Add user:** creates a pending account (with an optional admin-only email address) and produces a [one-time setup link](/admin/accounts/#setup-links), emailing it automatically if [SMTP](/admin/email/) is active.
 - **Make admin / Remove admin:** changes a user's role (requires password step-up). You can't demote yourself, an owner (unless you are an owner), or the last active admin.
-- **Setup link:** generates a 24-hour one-time link to set or reset a user's password and notifies the user. Does not bypass 2FA.
+- **Setup link / Resend invite:** generates a 24-hour one-time link to set or reset a user's password (emailing it to the user's stored address when SMTP is active) and notifies the user. Does not bypass 2FA.
+- **Email:** adds, updates or clears the user's optional email address (visible only to admins and cleared automatically on account deletion).
 - **Reset 2FA:** removes all second factors and logs the user out (use *Settings → Two-factor authentication* for your own account).
 - **Disable / Enable:** locks an account out reversibly or restores access (disabling also marks public channels for key rotation).
 - **Delete:** permanently removes the account and its 1:1 DMs while keeping messages in shared conversations as from a deleted user.
@@ -59,6 +60,8 @@ Admins can also delete any message directly in conversations they belong to.
 When **Two-factor authentication** is switched to *Required*, anyone who hasn't set up 2FA is disconnected and sees only the 2FA setup screen until they add an authenticator app or security key.
 
 If a setting was passed as a command-line flag at startup (`-r` / `--open-registration` or `--require-mfa`), it is marked **set by flag** and locked in the panel. Remove the flag and restart to manage it from the panel again.
+
+Below the policy rows, **Email invites (SMTP)** shows the server's invite-email configuration. Instance **owners** can configure all SMTP fields — including setting or clearing the write-only SMTP password (with owner password step-up) — and send a test message. See [Email invites (SMTP)](/admin/email/).
 
 ## Audit log
 

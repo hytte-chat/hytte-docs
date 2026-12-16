@@ -37,7 +37,7 @@ When the user opens the link in their browser, they choose their password, and t
 
 ### Creating an account
 
-- **From the admin panel:** *Users → Add user*, enter the username, and copy the setup link.
+- **From the admin panel:** *Users → Add user*, enter the username (and an optional email address), and copy the setup link — or let hytte email it automatically when [Email invites (SMTP)](/admin/email/) is configured. For pending accounts with a stored address, *Resend invite* mints and emails a fresh 24-hour link.
 - **From the command line:**
 
 ```sh

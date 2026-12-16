@@ -15,6 +15,7 @@ hytte is licensed under the **MIT License**, © 2026 Patrick Hener. See [`LICENS
 - **[github.com/coder/websocket](https://github.com/coder/websocket)** — WebSocket server
 - **[github.com/go-webauthn/webauthn](https://github.com/go-webauthn/webauthn)** — WebAuthn security keys and passkeys
 - **[github.com/go-acme/lego](https://github.com/go-acme/lego)** — Let's Encrypt ACME client
+- **[github.com/wneessen/go-mail](https://github.com/wneessen/go-mail)** — SMTP client for optional setup-link emails
 - **[golang.org/x/crypto](https://pkg.go.dev/golang.org/x/crypto)**, **[golang.org/x/image](https://pkg.go.dev/golang.org/x/image)**, **[golang.org/x/net](https://pkg.go.dev/golang.org/x/net)** — bcrypt/SSH, avatar resizing, HTML parsing
 - **[rsc.io/qr](https://pkg.go.dev/rsc.io/qr)** — QR code generation for TOTP setup
 

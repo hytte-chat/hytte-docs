@@ -38,6 +38,9 @@ HYTTE_OPTS="-p 8000"
 
 # Giphy API key: enables /giphy.
 #GIPHY_API_KEY=
+
+# Optional SMTP password for emailing setup/invite links (see /admin/email/).
+#HYTTE_SMTP_PASS=
 ```
 
 Typical `HYTTE_OPTS`:

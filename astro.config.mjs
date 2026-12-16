@@ -77,6 +77,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Accounts and roles', slug: 'admin/accounts' },
 						{ label: 'The admin panel', slug: 'admin/panel' },
+						{ label: 'Email invites (SMTP)', slug: 'admin/email' },
 					],
 				},
 				{

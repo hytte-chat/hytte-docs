@@ -15,7 +15,7 @@ Everything hytte stores lives in a single data directory (`-d` / `--data-dir`, d
 | `tls/` | Self-signed certificate when using `--tls`, and `tls/letsencrypt/` when using `--lets-encrypt`. |
 | `known_hosts` | SSH host keys for the built-in `localhost.run` fallback tunnel. |
 
-Because messages, reactions and files are end-to-end encrypted, a backup of this directory contains only ciphertext plus [metadata](/security/model/#what-the-server-and-anyone-in-the-middle-sees). Still, store backups with sensible permissions: the database holds password-wrapped keys, sessions and TLS private keys.
+Because messages, reactions and files are end-to-end encrypted, a backup of this directory contains only ciphertext plus [metadata](/security/model/#what-the-server-and-anyone-in-the-middle-sees). Still, store backups with sensible permissions: the database holds password-wrapped keys, sessions, VAPID/TLS keys and any SMTP credentials saved in the admin panel.
 
 ## Backing up
 
