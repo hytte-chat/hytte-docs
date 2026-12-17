@@ -21,7 +21,27 @@ Because messages, reactions and files are end-to-end encrypted, a backup of this
 
 SQLite runs in **WAL mode** (`hytte.db-wal` and `hytte.db-shm` sit next to `hytte.db` while hytte is running). Don't copy `hytte.db` on its own while hytte is live without a proper SQLite backup, or you can end up with a half-flushed database.
 
-### Option 1: Stop, copy, start (simplest)
+### Option 1: Built-in hot backup (recommended, zero downtime)
+
+hytte includes a pure-Go online backup command (`VACUUM INTO`) that snapshots the live database together with `uploads/`, `avatars/` and `tls/` into a single `.tar.gz` archive (mode `0600`) with a SHA-256 `manifest.json` — while the server stays online:
+
+```sh
+# One-shot backup while hytte is running
+hytte -d /var/lib/hytte --backup /var/backups/hytte-$(date +%F).tar.gz
+```
+
+Or enable **automatic scheduled backups** directly inside hytte:
+
+```sh
+hytte -d /var/lib/hytte \
+  --backup-dir /var/backups/hytte \
+  --backup-interval 24h \
+  --backup-keep 7
+```
+
+You can also trigger or download a hot backup from **Admin → Maintenance** (owner-only, with password step-up and audit logging).
+
+### Option 2: Stop, copy, start
 
 ```sh
 sudo systemctl stop hytte
@@ -29,23 +49,19 @@ tar -czf hytte-backup-$(date +%F).tar.gz -C /var/lib hytte
 sudo systemctl start hytte
 ```
 
-### Option 2: Online backup (no downtime)
-
-Use `sqlite3`'s built-in `.backup` command to take a consistent snapshot of the database, then copy `uploads/` and `avatars/`:
-
-```sh
-mkdir -p /tmp/hytte-snap
-sqlite3 /var/lib/hytte/hytte.db ".backup '/tmp/hytte-snap/hytte.db'"
-cp -a /var/lib/hytte/uploads /var/lib/hytte/avatars /var/lib/hytte/tls /tmp/hytte-snap/
-tar -czf hytte-backup-$(date +%F).tar.gz -C /tmp/hytte-snap .
-rm -rf /tmp/hytte-snap
-```
-
-In Docker, stop the container before tarring the `/data` volume, or run `sqlite3` against the host bind mount.
-
 ## Restoring
 
-1. Stop hytte.
-2. Replace the data directory with the extracted backup (make sure no stale `hytte.db-wal` or `hytte.db-shm` files remain from before the restore).
-3. Ensure ownership matches the user hytte runs as (for example, `chown -R hytte:hytte /var/lib/hytte` for the system package, or UID `65532` for Docker).
-4. Start hytte.
+Stop hytte, then restore from a built-in backup archive (hytte verifies the SHA-256 manifest, checks SQLite integrity, and clears stale `-wal`/`-shm` files automatically):
+
+```sh
+sudo systemctl stop hytte
+hytte -d /var/lib/hytte --restore /var/backups/hytte-2026-12-17.tar.gz --force
+sudo systemctl start hytte
+```
+
+Ensure ownership matches the user hytte runs as (for example, `chown -R hytte:hytte /var/lib/hytte` for the system package, or UID `65532` for Docker).
+
+## Health checks and Prometheus metrics
+
+- **`GET /healthz`**: Lightweight unauthenticated JSON probe (`{"ok":true,"version":"...","uptimeSeconds":...}`) checking database reachability — suitable for Docker `HEALTHCHECK`, systemd watchdogs, Kubernetes probes and uptime monitors.
+- **`--metrics-bind`** (env: `HYTTE_METRICS_BIND`, e.g. `127.0.0.1:9100`): Starts an optional internal HTTP server exposing Prometheus metrics at `/metrics` (active WebSocket connections, messages/uploads counters, DB/upload disk usage, Go runtime stats) without ever exposing metrics on your public chat port.

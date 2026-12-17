@@ -43,6 +43,8 @@ Set it behind a reverse proxy and with a named tunnel. With Let's Encrypt it def
 | `-r`, `--open-registration` | Anyone can sign up on the login page. Without the flag, the admin panel decides (invite-only until changed there). With the flag, the setting is locked. |
 | `--require-mfa` | Every account must set up two-factor authentication. Without the flag, the admin panel decides. With it, the setting is locked. |
 | `-u`, `--create-user NAME` | Create an account, print a one-time [setup link](/admin/accounts/#setup-links) and exit |
+| `--create-bot NAME` | Create a [bot account](/admin/bots/), print its bearer token once and exit |
+| `--bot-channels LIST` | Comma-separated channel names for `--create-bot` (e.g. `deploys,alerts`) |
 | `--make-admin NAME` | Make a user an admin and exit. The first account is one automatically. |
 | `--make-owner NAME` | Make a user an instance owner (and admin) and exit. The first account is one automatically. |
 | `--reset-mfa NAME` | Remove a user's two-factor methods (authenticator app, security keys, passkeys, backup codes) and exit |
@@ -75,6 +77,36 @@ Startup defaults for [emailing setup/invite links](/admin/email/). Instance owne
 | `--smtp-from` | | Envelope and header `From` email address |
 | `--smtp-from-name` | | Optional display name for the `From` header |
 | `--smtp-enabled` | auto when host+from set | Enable emailing setup links at startup (until overridden in the admin panel) |
+
+## OIDC / SSO
+
+Optional OpenID Connect sign-in (Keycloak, Authentik, Pocket ID, Okta, etc.). Pass the client secret via `HYTTE_OIDC_CLIENT_SECRET` or Admin → Settings so it stays out of `ps`.
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--oidc-enabled` | off | Enable OIDC/SSO login button |
+| `--oidc-issuer` | | OIDC issuer URL (discovered via `.well-known/openid-configuration`) |
+| `--oidc-client-id` | | OIDC client ID |
+| `--oidc-scopes` | `openid profile email` | Requested scopes |
+| `--oidc-button-label` | | Custom label for the SSO sign-in button |
+| `--oidc-auto-register` | off | Automatically provision new hytte accounts on first SSO login |
+| `--oidc-admin-claim` | | Token claim checked for admin promotion |
+| `--oidc-admin-value` | | Claim value that grants admin role |
+| `--oidc-trust-idp-mfa` | off | Satisfy `require_mfa` when authenticated via OIDC |
+| `--allow-local-login` | off | Keep password login enabled alongside OIDC |
+
+## Backups and metrics
+
+See [Data and backups](/operations/backups/) for details.
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--backup PATH` | | Create a hot `.tar.gz` backup archive and exit |
+| `--restore PATH` | | Restore data directory from a `.tar.gz` backup archive and exit (use `--force` to overwrite) |
+| `--backup-dir DIR` | | Enable automatic scheduled hot backups into `DIR` |
+| `--backup-interval DUR` | `24h` | Interval between scheduled backups |
+| `--backup-keep N` | `7` | Number of most recent scheduled backups to retain |
+| `--metrics-bind ADDR` | | Optional bind address (e.g. `127.0.0.1:9100`) for Prometheus `/metrics` |
 
 ## Misc
 
@@ -145,6 +177,11 @@ HYTTE_PERSIST_IMAGES=true
 | `HYTTE_SMTP_FROM` | `--smtp-from` | Sender email address |
 | `HYTTE_SMTP_FROM_NAME` | `--smtp-from-name` | Optional sender display name |
 | `HYTTE_SMTP_ENABLED` | `--smtp-enabled` | Boolean; auto-enabled when host and From are set |
+| `HYTTE_OIDC_*` | `--oidc-*` | OIDC/SSO startup defaults (`HYTTE_OIDC_CLIENT_SECRET` has no CLI flag) |
+| `HYTTE_BACKUP_DIR` | `--backup-dir` | Scheduled hot backup directory |
+| `HYTTE_BACKUP_INTERVAL` | `--backup-interval` | Duration (e.g. `24h`) |
+| `HYTTE_BACKUP_KEEP` | `--backup-keep` | Retention count |
+| `HYTTE_METRICS_BIND` | `--metrics-bind` | Optional internal bind address for `/metrics` |
 | `HYTTE_ENV_FILE` | `--env-file` | Process environment only |
 
 ## Examples

@@ -60,6 +60,7 @@ export default defineConfig({
 						{ label: 'Your profile', slug: 'use/profile' },
 						{ label: 'On your phone', slug: 'use/mobile' },
 						{ label: 'Desktop app', slug: 'use/desktop' },
+						{ label: 'Terminal client (hytte-tui)', slug: 'use/tui' },
 					],
 				},
 				{
@@ -77,6 +78,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Accounts and roles', slug: 'admin/accounts' },
 						{ label: 'The admin panel', slug: 'admin/panel' },
+						{ label: 'Bots and webhooks (hytte-bot)', slug: 'admin/bots' },
 						{ label: 'Email invites (SMTP)', slug: 'admin/email' },
 					],
 				},
