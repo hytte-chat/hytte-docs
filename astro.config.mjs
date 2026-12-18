@@ -55,6 +55,7 @@ export default defineConfig({
 						{ label: 'Messages', slug: 'use/messages' },
 						{ label: 'Threads and mentions', slug: 'use/threads-mentions' },
 						{ label: 'Audio & video huddles', slug: 'use/huddles' },
+						{ label: 'Disposable rooms', slug: 'use/disposable-rooms' },
 						{ label: 'Link previews', slug: 'use/link-previews' },
 						{ label: 'Notifications', slug: 'use/notifications' },
 						{ label: 'Search', slug: 'use/search' },

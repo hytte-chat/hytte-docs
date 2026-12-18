@@ -62,6 +62,7 @@ Admins can also delete any message directly in conversations they belong to.
 | **New channels** | *Everyone* · *Admins only* (DMs are always allowed) | Everyone |
 | **Two-factor authentication** | *Optional* · *Required* | Optional |
 | **Concurrent sessions** | *Multi-device allowed* · *Single session only* | Multi-device allowed |
+| **Disposable rooms (`/room`)** | *Members only* · *Anyone with link* · *Disabled* | Members only |
 | **`@channel`, `@all`, `@here`** | *Everyone* · *Admins only* | Everyone |
 | **Pinning messages** | *Everyone* · *Admins only* | Everyone |
 | **Custom server emoji** | *Admins only* · *Everyone* | Admins only |

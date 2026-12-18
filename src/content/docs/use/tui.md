@@ -5,6 +5,10 @@ description: End-to-end encrypted terminal chat client for hytte.
 
 [`hytte-tui`](https://github.com/hytte-chat/hytte-tui) is a full-screen, keyboard-driven terminal client built with Bubble Tea on top of hytte's Go E2E SDK (`hyttechat.com/hytte/pkg/client`). Messages, reactions, polls, attachments and local search are encrypted and signed right in your terminal — identical to the browser app.
 
+:::note[Web-only features]
+[Audio & video huddles](/use/huddles/) and [disposable rooms](/use/disposable-rooms/) (`/room`) are intentionally **web UI features** and are not included in `hytte-tui`.
+:::
+
 ## Install
 
 Download a prebuilt binary (Linux, macOS, Windows, FreeBSD) from the [`hytte-tui` releases](https://github.com/hytte-chat/hytte-tui/releases), or install with Go:
