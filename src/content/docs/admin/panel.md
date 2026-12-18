@@ -46,6 +46,12 @@ For each open report, an admin can:
 
 Admins can also delete any message directly in conversations they belong to.
 
+## Bots, Storage & Backups
+
+- **Bots:** Create scoped E2E bot accounts, assign channels, and issue or revoke bearer tokens. See [Bots and webhooks (hytte-bot)](/admin/bots/).
+- **Storage:** View SQLite DB + WAL size, encrypted upload usage by user and conversation, and clean up orphaned files or prune old uploads (password step-up + audit logged).
+- **Backups (owner-only):** Download a live hot `.tar.gz` snapshot, manage scheduled backups in `--backup-dir`, or upload and restore an archive with full pre-flight SHA-256 + SQLite integrity verification and clean in-process reload. See [Data and backups](/operations/backups/).
+
 ## Settings
 
 ![The Settings tab in the admin panel](../../../assets/screens/admin-settings.png)
@@ -55,13 +61,18 @@ Admins can also delete any message directly in conversations they belong to.
 | **Sign-up** | *Invite only* · *Anyone* | Invite only |
 | **New channels** | *Everyone* · *Admins only* (DMs are always allowed) | Everyone |
 | **Two-factor authentication** | *Optional* · *Required* | Optional |
+| **Concurrent sessions** | *Multi-device allowed* · *Single session only* | Multi-device allowed |
 | **`@channel`, `@all`, `@here`** | *Everyone* · *Admins only* | Everyone |
+| **Pinning messages** | *Everyone* · *Admins only* | Everyone |
+| **Custom server emoji** | *Admins only* · *Everyone* | Admins only |
 
 When **Two-factor authentication** is switched to *Required*, anyone who hasn't set up 2FA is disconnected and sees only the 2FA setup screen until they add an authenticator app or security key.
 
+When **Concurrent sessions** is switched to *Single session only*, every new password, OIDC, or passkey login automatically revokes and disconnects all earlier sessions for that account. Leave it on *Multi-device allowed* if people use the web app alongside mobile PWA or [`hytte-tui`](/use/tui/).
+
 If a setting was passed as a command-line flag at startup (`-r` / `--open-registration` or `--require-mfa`), it is marked **set by flag** and locked in the panel. Remove the flag and restart to manage it from the panel again.
 
-Below the policy rows, **Email invites (SMTP)** shows the server's invite-email configuration. Instance **owners** can configure all SMTP fields — including setting or clearing the write-only SMTP password (with owner password step-up) — and send a test message. See [Email invites (SMTP)](/admin/email/).
+Below the policy rows, instance **owners** can configure **Email invites (SMTP)** ([SMTP docs](/admin/email/)), **Single Sign-On (OIDC)** (with discovery testing), and **Workspace branding** (custom name, logo, and login welcome message) — all protected by password step-up and recorded in the audit log.
 
 ## Audit log
 

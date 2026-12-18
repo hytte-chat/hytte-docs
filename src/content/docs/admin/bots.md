@@ -97,3 +97,4 @@ import (
 
 - `pkg/e2e`: byte-for-byte compatible with the browser's `e2e.js` (verified by shared cross-language golden vectors).
 - `pkg/client`: password + TOTP or bot-token auth, reconnecting WebSocket, automatic channel key unwrap/rotation/sharing, TOFU key pinning, messages, threads, reactions, polls, and encrypted files.
+- `pkg/update`: signed GitHub Releases self-updater (Ed25519 + SHA-256) used by `hytte --update`, `hytte-tui --update`, and `hytte-bot --update`.

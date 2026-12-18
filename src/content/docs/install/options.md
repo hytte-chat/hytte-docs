@@ -108,6 +108,23 @@ See [Data and backups](/operations/backups/) for details.
 | `--backup-keep N` | `7` | Number of most recent scheduled backups to retain |
 | `--metrics-bind ADDR` | | Optional bind address (e.g. `127.0.0.1:9100`) for Prometheus `/metrics` |
 
+## Huddles (WebRTC STUN / TURN)
+
+See [Audio & video huddles](/use/huddles/) for setup details.
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--stun-urls` | `stun:stun.cloudflare.com:3478` | Comma-separated STUN URLs (`none` disables public STUN; omitted automatically when `--turn-enable` is set) |
+| `--turn-url` | | External TURN server URL(s), comma-separated (e.g. `turn:turn.example.com:3478,turns:turn.example.com:5349`) |
+| `--turn-secret` | `$HYTTE_TURN_SECRET` | Shared HMAC-SHA1 secret for time-limited TURN REST credentials (prefer env/env-file) |
+| `--turn-user` | `$HYTTE_TURN_USER` | Static TURN username fallback (password via `HYTTE_TURN_PASS`) |
+| `--turn-enable` | off | Start the built-in pure-Go STUN/TURN relay (UDP + TCP) |
+| `--turn-port` | `3478` | Embedded TURN listen port (UDP + TCP) |
+| `--turn-public-ip` | resolved `--domain` | Public IP advertised by the embedded TURN relay |
+| `--turn-realm` | `--domain` or `hytte` | Embedded TURN realm |
+| `--turn-min-port` | | Optional UDP relay port range minimum (e.g. `49152`) |
+| `--turn-max-port` | | Optional UDP relay port range maximum (e.g. `49252`) |
+
 ## Misc
 
 | Flag | Default | Meaning |
@@ -182,6 +199,15 @@ HYTTE_PERSIST_IMAGES=true
 | `HYTTE_BACKUP_INTERVAL` | `--backup-interval` | Duration (e.g. `24h`) |
 | `HYTTE_BACKUP_KEEP` | `--backup-keep` | Retention count |
 | `HYTTE_METRICS_BIND` | `--metrics-bind` | Optional internal bind address for `/metrics` |
+| `HYTTE_STUN_URLS` | `--stun-urls` | Comma-separated STUN URLs (or `none`) |
+| `HYTTE_TURN_URL` | `--turn-url` | External TURN URL(s) |
+| `HYTTE_TURN_SECRET` | `--turn-secret` | Shared HMAC-SHA1 TURN REST secret |
+| `HYTTE_TURN_USER`, `HYTTE_TURN_PASS` | `--turn-user` / *(env only)* | Static TURN credentials fallback |
+| `HYTTE_TURN_ENABLE` | `--turn-enable` | Boolean; start embedded STUN/TURN relay |
+| `HYTTE_TURN_PORT` | `--turn-port` | Default `3478` |
+| `HYTTE_TURN_PUBLIC_IP` | `--turn-public-ip` | Public IP for embedded TURN relay |
+| `HYTTE_TURN_REALM` | `--turn-realm` | Embedded TURN realm |
+| `HYTTE_TURN_MIN_PORT`, `HYTTE_TURN_MAX_PORT` | `--turn-min-port`, `--turn-max-port` | Optional UDP relay port range |
 | `HYTTE_ENV_FILE` | `--env-file` | Process environment only |
 
 ## Examples

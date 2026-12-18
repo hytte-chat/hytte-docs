@@ -17,6 +17,17 @@ hytte --update
 
 `hytte --update` downloads the latest release archive for your OS and architecture from GitHub Releases, verifies the embedded Ed25519 signature (`checksums.txt.sig`) over `checksums.txt`, checks the archive's SHA-256, replaces the running binary atomically, and prints the release notes. Run it with `sudo` if hytte is installed in `/usr/local/bin` or `/usr/bin`, then restart the service.
 
+### Updating `hytte-tui` and `hytte-bot`
+
+Both companion binaries use the same signed updater (`hyttechat.com/hytte/pkg/update`):
+
+```sh
+hytte-tui --update
+hytte-bot --update     # or: hytte-bot update
+```
+
+`hytte-tui` also checks GitHub Releases in the background on release builds and prints a non-intrusive notice on exit when a newer version is available.
+
 ## Install script
 
 Re-run the [install script](/install/binary/#install-script-linux-macos-freebsd) to fetch and verify the latest release, then restart hytte:

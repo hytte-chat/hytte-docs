@@ -73,3 +73,4 @@ Press `Esc` to switch from the composer to vim-style navigation, and `i` to retu
 | `-no-cache` | `false` | Keep the local encrypted search index in memory only |
 | `-notify` / `-bell` | `true` | Desktop notifications / terminal bell for mentions and DMs |
 | `-downloads` | `.` | Starting folder for decrypted attachment downloads |
+| `-update` | `false` | Verify Ed25519 + SHA-256 and update `hytte-tui` in place |
