@@ -9,7 +9,9 @@ description: Ephemeral, password-based blind-relay rooms with zero server storag
 
 1. Open **Disposable room** in the sidebar (or visit `https://<your-server>/room`).
 2. Click **Create random room** to generate a 192-bit random secret in the URL fragment (`/room#<secret>`), or enter any shared room password manually.
-3. Because URL fragments (`#…`) never leave the browser, **the server never sees the room password or link secret** — not in HTTP logs, proxy logs, or WebSocket URLs.
+3. Because URL fragments (`#…`) never leave the browser, **the server never sees the room password or link secret** — not in HTTP logs, proxy logs, or WebSocket URLs. The relay only learns a room ID derived from the password, sent inside the WebSocket connection (never in a URL). Key derivation is salted with the server's address, so one password gives unrelated rooms on different servers.
+
+   A typed password is only as strong as its guessability: the server operator could try to guess a weak one from the room ID. Use **Create random room** for anything sensitive.
 4. Your browser runs **Argon2id + HKDF-SHA256** locally to derive three independent values:
    - An opaque 32-hex **`roomId`** sent to `/room/ws?id=<roomId>` purely for routing.
    - An **`AES-256-GCM`** encryption key that never leaves your browser.
