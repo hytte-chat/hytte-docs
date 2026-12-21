@@ -49,6 +49,8 @@ HYTTE_TURN_MAX_PORT=49252
 
 Open **UDP + TCP 3478** and **UDP 49152–49252** on your server firewall.
 
+The embedded relay only forwards to public addresses (plus private ones when `HYTTE_TURN_PUBLIC_IP` is itself private, for LAN-only setups). It never relays to loopback, link-local/cloud-metadata addresses or the server's own other addresses. Credentials handed to clients are valid for 4 hours, which also caps how long a relayed call lasts.
+
 :::caution[Cloudflare Tunnel & proxied domains]
 Cloudflare Tunnel (`--tunnel`) and orange-clouded Cloudflare DNS records only forward HTTP/WebSocket traffic, not UDP or TURN. If your `--domain` points through Cloudflare, run an external TURN server on a separate non-proxied hostname (Option 2) instead of `--turn-enable`.
 :::

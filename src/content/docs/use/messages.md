@@ -30,7 +30,7 @@ Hover over a message (or long-press it on a phone):
 
 Attach files with the paperclip, or paste an image straight into the composer. Your browser **encrypts every file** with its own random key before uploading. The server stores ciphertext with no name or type. The key, name, type and size travel inside the encrypted message.
 
-Images show as a preview and open in a lightbox. Other files download with their real name, decrypted in your browser. The size limit is 50 MiB unless the admin changed it (`--max-upload`).
+Images show as a preview and open in a lightbox. Videos (MP4, WebM, MOV) and audio (MP3, M4A, AAC, Ogg/Opus, WAV, FLAC, WebM) get an inline player: nothing is downloaded until you press play, then the file is decrypted in your browser and played there, with a download button next to it. Formats your browser can't play, and all other files, download with their real name, decrypted in your browser. The size limit is 50 MiB unless the admin changed it (`--max-upload`).
 
 Pasted images are embedded in the encrypted message itself (up to about 7 MB, attach bigger ones), unless the server runs with `--persist-images`. Then they're uploaded as encrypted files like attachments.
 

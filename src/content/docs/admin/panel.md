@@ -44,6 +44,8 @@ For each open report, an admin can:
 - **Remove message:** deletes the message for everyone in the conversation (if it's a thread root, its thread is deleted too) and marks the report resolved.
 - **Dismiss:** leaves the message alone and closes the report.
 
+Resolving a report removes the reported text and ciphertext snapshot from it; the reason, the decision and who made it stay in the list for 90 days. When a reported message disappears under its channel's retention, its ciphertext snapshot is removed from the report too (an open report keeps the reporter's text until it is resolved). Pinned messages are not exempt from retention.
+
 Admins can also delete any message directly in conversations they belong to.
 
 ## Bots, Storage & Backups
@@ -74,6 +76,8 @@ When **Concurrent sessions** is switched to *Single session only*, every new pas
 If a setting was passed as a command-line flag at startup (`-r` / `--open-registration` or `--require-mfa`), it is marked **set by flag** and locked in the panel. Remove the flag and restart to manage it from the panel again.
 
 Below the policy rows, instance **owners** can configure **Email invites (SMTP)** ([SMTP docs](/admin/email/)), **Single Sign-On (OIDC)** (with discovery testing), and **Workspace branding** (custom name, logo, and login welcome message) — all protected by password step-up and recorded in the audit log.
+
+SSO sign-in is a first factor only: members who enrolled their own 2FA still complete it after the identity provider, unless `--oidc-trust-idp-mfa` is set. When an admin claim is configured (`--oidc-admin-claim` / `--oidc-admin-value`), the identity provider is the source of truth in both directions: an admin whose claim disappears loses the admin role at their next SSO sign-in (owners and the last admin are kept). Members link or unlink SSO in *Your menu → Single sign-on*; both need the password, and linking signs out the member's other devices and sends a security alert.
 
 ## Audit log
 

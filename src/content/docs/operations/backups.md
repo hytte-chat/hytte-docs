@@ -68,7 +68,7 @@ Under **Admin → Backups** (owner-only), you can upload a `.tar.gz` backup arch
 
 ### From the command line
 
-Stop hytte, then restore from a built-in backup archive (hytte verifies the SHA-256 manifest, checks SQLite integrity, and clears stale `-wal`/`-shm` files automatically):
+Stop hytte, then restore from a built-in backup archive (hytte verifies the SHA-256 manifest, checks SQLite integrity, and clears stale `-wal`/`-shm` files automatically). As a guard against corrupt or malicious archives, extraction stops if an archive would expand to more than 4 GiB or 50× its own size, whichever is larger:
 
 ```sh
 sudo systemctl stop hytte

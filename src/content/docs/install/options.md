@@ -10,14 +10,15 @@ description: Every hytte flag and environment variable.
 | Flag | Default | Meaning |
 |---|---|---|
 | `-p`, `--port` | `8000` | Port to listen on |
-| `-b`, `--bind` | `0.0.0.0` | Address to bind to. Use `127.0.0.1` behind a proxy or tunnel. |
+| `-b`, `--bind` | `0.0.0.0` (`127.0.0.1` with `--tunnel`) | Address to bind to. Use `127.0.0.1` behind a proxy. With `--tunnel` and no explicit `--bind`/`HYTTE_BIND`, hytte listens on loopback only (the embedded TURN server keeps the public interfaces). |
 | `-d`, `--data-dir` | `.hytte` | Directory for the database, uploads and keys. See [Data and backups](/operations/backups/). |
 | `--db` | `<data-dir>/hytte.db` | SQLite database path |
 | `--max-upload` | `52428800` (50 MiB) | Largest upload in bytes (hard ceiling 250 MiB; per-user storage quota 500 MiB) |
 | `--domain` | first `--le-domains` | Stable public hostname, see [below](#--domain) |
 | `-t`, `--tunnel` | | Public HTTPS URL via a [quick tunnel](/install/tunnels/) |
 | `--tunnel-token` | `$HYTTE_TUNNEL_TOKEN` | [Named Cloudflare tunnel](/install/cloudflare-tunnel/) token. Implies `--tunnel` and needs `--domain`. Deprecated as a CLI flag — use `HYTTE_TUNNEL_TOKEN` or `~/.config/hytte/env`. |
-| `--trust-proxy` | off | Trust `CF-Connecting-IP` / `X-Forwarded-For` for per-IP rate limiting (implied by `--tunnel`) |
+| `--trust-proxy` | off | Behind a reverse proxy: believe `CF-Connecting-IP`, `X-Forwarded-For` (read right to left) and `X-Forwarded-Proto`, but only on connections from loopback or private networks. `--tunnel` trusts loopback only. |
+| `--trusted-proxies` | | With `--trust-proxy`: comma-separated proxy IPs/CIDRs to trust instead of private networks (loopback is always trusted) |
 
 ### `--domain`
 
@@ -92,8 +93,8 @@ Optional OpenID Connect sign-in (Keycloak, Authentik, Pocket ID, Okta, etc.). Pa
 | `--oidc-auto-register` | off | Automatically provision new hytte accounts on first SSO login |
 | `--oidc-admin-claim` | | Token claim checked for admin promotion |
 | `--oidc-admin-value` | | Claim value that grants admin role |
-| `--oidc-trust-idp-mfa` | off | Satisfy `require_mfa` when authenticated via OIDC |
-| `--allow-local-login` | off | Keep password login enabled alongside OIDC |
+| `--oidc-trust-idp-mfa` | off | Trust the identity provider's MFA: SSO sign-ins skip locally enrolled 2FA and satisfy `require_mfa`. Applies only to sessions that signed in through SSO, never to a password or passkey login of an SSO-linked account. When off, SSO users with their own 2FA must still complete it. |
+| `--allow-local-login` | off | Keep password and passkey login enabled alongside OIDC |
 
 ## Backups and metrics
 
@@ -131,6 +132,7 @@ See [Audio & video huddles](/use/huddles/) for setup details.
 |---|---|---|
 | `--env-file` | `~/.config/hytte/env` | Env file to load (or `$XDG_CONFIG_HOME/hytte/env`; env: `HYTTE_ENV_FILE`). Pass `""` to disable. Must be mode `0600` owned by the current user on Unix. |
 | `--allow-insecure-env` | off | Override the Unix `0600`/owner check on the env file (not recommended) |
+| `--no-env-file` | off | Load no env file at all, not even the default one. At startup hytte logs which env file it loaded and every access-related setting it took from it (tunnel, bind, registration, MFA, proxy trust, SSO, TURN, data paths). |
 | `--update` | | Verify Ed25519 signature and update hytte to the latest release in place and exit |
 | `-v`, `--version` | | Print the version and exit |
 | `-h`, `--help` | | Show the help |
@@ -173,6 +175,7 @@ HYTTE_PERSIST_IMAGES=true
 | `HYTTE_TUNNEL` | `-t`, `--tunnel` | Boolean |
 | `HYTTE_TUNNEL_TOKEN` | `--tunnel-token` | Prefer env/file over the flag so it stays out of `ps` |
 | `HYTTE_TRUST_PROXY` | `--trust-proxy` | Boolean |
+| `HYTTE_TRUSTED_PROXIES` | `--trusted-proxies` | Comma-separated IPs/CIDRs |
 | `HYTTE_PERSIST_IMAGES` | `-i`, `--persist-images` | Boolean |
 | `HYTTE_GIPHY_KEY`, `GIPHY_API_KEY` | `-g`, `--giphy-key` | Both work; `HYTTE_GIPHY_KEY` wins within the same source |
 | `HYTTE_OPEN_REGISTRATION` | `-r`, `--open-registration` | Boolean; setting it locks the admin panel setting |

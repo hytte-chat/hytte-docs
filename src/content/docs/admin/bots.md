@@ -54,6 +54,10 @@ hytte-bot export-key
 HYTTE_BOT_KEY="$SECRET" hytte-bot send -c deploys "Deployed $GITHUB_SHA ✅"
 ```
 
+Run the bot once locally before exporting (for example `hytte-bot channels`), so `export-key` can embed the users' pinned security keys. Without pins, each CI run trusts whatever keys the server shows; the bot then warns and won't share channel keys with anyone. You can also pass pins separately with `HYTTE_BOT_PINS` (a `pins.json` path or its JSON).
+
+Bots never receive a conversation's history automatically. In a **private** channel, a member must approve the bot from the banner in the channel (*Share new messages only* or *Share full history*) before it can read or post, and only members of a private channel can add a bot to it.
+
 ## 4. Webhook-to-E2E bridge (`hytte-bot bridge`)
 
 Run `hytte-bot bridge bridge.yaml` on localhost or your LAN to accept standard HTTP webhooks, verify their signature/token, format them into Markdown, **encrypt them end-to-end**, and post them into hytte channels:
@@ -67,7 +71,7 @@ Run `hytte-bot bridge bridge.yaml` on localhost or your LAN to accept standard H
 | `grafana` | `Authorization: Bearer` or Basic Auth password |
 | `generic` | `Authorization: Bearer` or `X-Hytte-Token` (supports Go templates) |
 
-Example `bridge.yaml`:
+Example `bridge.yaml` (use `env:VAR` to read secrets from environment variables):
 
 ```yaml
 listen: 127.0.0.1:8090
@@ -75,11 +79,11 @@ routes:
   - path: /hooks/github
     type: github
     channel: deploys
-    secret: ${GITHUB_WEBHOOK_SECRET}
+    secret: env:GITHUB_WEBHOOK_SECRET
   - path: /hooks/alerts
     type: alertmanager
     channel: alerts
-    secret: ${ALERTMANAGER_TOKEN}
+    secret: env:ALERTMANAGER_TOKEN
 ```
 
 Retried deliveries are deduplicated automatically, and `GET /healthz` reports whether the bridge's WebSocket connection to hytte is healthy. See [`examples/bridge.yaml`](https://github.com/hytte-chat/hytte-bot/blob/main/examples/bridge.yaml) for every option.
