@@ -1,6 +1,6 @@
 ---
 title: Messages
-description: Writing, formatting, editing, reactions, files and GIFs.
+description: Writing, formatting, editing, reactions, quotes, forwards, voice messages, scheduled messages, files and GIFs.
 ---
 
 ## Writing
@@ -22,9 +22,33 @@ Hover over a message (or long-press it on a phone):
 
 - **Add reaction**: pick any emoji. Reactions are encrypted too. The server can count matching reactions but can't tell which emoji they are.
 - **Reply in thread**: see [Threads](/use/threads-mentions/).
+- **Quote reply**: see [Quotes and forwards](#quotes-and-forwards).
+- **Forward** to another conversation.
 - **Copy** the text.
 - **Edit** or **Delete** your own messages. An edited message shows *(edited)*. Deleting the first message of a thread deletes its replies too, after you confirm.
 - **Report to admins**: on other people's messages. See [Reports](/admin/panel/#reports).
+
+## Quotes and forwards
+
+**Quote reply** puts a message above your reply. Readers see the quoted message itself, loaded from the conversation, so a quote can't put words in someone's mouth. The excerpt your app embeds is only shown, marked as such, when the original was deleted. In conversations with **message retention** (messages deleted after a set time, in the conversation's `⋯` menu) no excerpt is embedded, so the quote can't outlive the original.
+
+**Forward** sends a message to another conversation, with an optional comment. The text is encrypted again and files are decrypted and uploaded again under new keys, so the copy shares nothing with the original. The copy says who wrote the message, as stated by whoever forwarded it: the original signature can't be checked in another conversation. Mentions in a forward don't notify anyone again. Polls, messages from conversations with message retention, and messages whose sender couldn't be verified can't be forwarded.
+
+## Voice messages
+
+Click the **microphone** in the composer to record (up to 5 minutes), listen to it, then send it or throw it away. The recording is an encrypted attachment like any file (Opus, or AAC in Safari). Readers get a player with a waveform, seeking (also with the arrow keys), 1×, 1.5× and 2× speed and a download button. Nothing is downloaded until someone presses play. Push notifications say *🎤 Voice message*.
+
+Your browser asks for microphone access the first time. Recording needs HTTPS (or `localhost`).
+
+## Scheduled messages
+
+The **clock** next to the send button schedules the message instead of sending it: *In 1 hour*, *Tomorrow 9:00*, *Monday 9:00* or a custom time, at most a year ahead. It works in threads too.
+
+The message is encrypted and signed in your browser when you schedule it. The server keeps the ciphertext and posts it at that time, after checking that you can still post there; if you can't (you left, or the thread was deleted), it's marked as failed with the reason instead. **Scheduled** in the sidebar lists your scheduled messages: **Send now**, **Reschedule**, **Edit** and **Cancel**. A hint above the composer shows how many are waiting in the conversation.
+
+If the conversation's key changes before the time (someone left), one of your open apps encrypts the message again for the new key; it goes out once that's done, with a *sent late* note if the time had already passed. Only messages signed by your own key are re-encrypted, so a server can't get your app to sign someone else's text. You can have up to 100 scheduled messages, 8 MiB in all. In conversations with message retention, files can't be scheduled further ahead than the retention period, because the upload would be deleted first.
+
+The server sees which conversation a scheduled message is for, when it's due and how big it is. See [the security model](/security/model/#what-the-server-and-anyone-in-the-middle-sees).
 
 ## Files and images
 

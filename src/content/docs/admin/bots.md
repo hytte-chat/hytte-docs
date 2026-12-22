@@ -1,6 +1,6 @@
 ---
 title: Bots and webhooks (hytte-bot)
-description: End-to-end encrypted bots, CI notifications, webhook bridges and the Go SDK.
+description: End-to-end encrypted bots, CI notifications, webhook bridges, slash commands, buttons and the Go SDK.
 ---
 
 hytte supports **end-to-end encrypted bot accounts** without ever introducing plaintext webhooks on the server. A bot is a real E2E identity with its own X25519/Ed25519 keys: messages and files are encrypted and signed on the machine running [`hytte-bot`](https://github.com/hytte-chat/hytte-bot), and the server only ever stores ciphertext.
@@ -88,6 +88,42 @@ routes:
 
 Retried deliveries are deduplicated automatically, and `GET /healthz` reports whether the bridge's WebSocket connection to hytte is healthy. See [`examples/bridge.yaml`](https://github.com/hytte-chat/hytte-bot/blob/main/examples/bridge.yaml) for every option.
 
+## 5. Slash commands and buttons
+
+A bot can publish slash commands. People find them by typing `/` in a conversation the bot is in; when two bots have the same command, or a bot's command clashes with a built-in one, it's offered as `/name@bot`.
+
+- **Commands are private to the bot.** The command and its arguments are encrypted to the bot's key and signed by the person who ran it. The server relays them without storing them. The bot checks the signature against the key it has pinned for that person, so it can trust *who* ran the command, for example before a deploy. A command older than 2 minutes, or one it has seen before, is refused.
+- **Answers.** The bot can post a normal message, or a reply **only the sender sees** (not stored, gone after a reload). If the bot is offline, people see that straight away.
+- **Buttons and menus.** A bot's message can carry up to 15 buttons (*primary*, *danger* or plain, optionally asking for confirmation) or a menu of up to 25 options. They only show on bot messages whose signature checks out. A click is encrypted and signed like a command; the bot usually updates its message afterwards, e.g. *✅ approved by @alice*.
+- **Private channels.** The bot's commands only appear once a member has [approved the bot](#3-send-messages-from-scripts--ci) in that channel.
+
+A bot registers up to 50 commands (`PUT /bot/commands`, names of 1–32 of `a–z`, `0–9`, `-` and `_`, descriptions and usage up to 100 characters). With the Go SDK:
+
+```go
+c.RegisterCommands(ctx, []client.BotCommand{
+	{Name: "deploy", Description: "Request a deploy (needs approval)", Usage: "<env>"},
+})
+c.Handle(client.Handlers{
+	Command: func(x *client.CommandCtx) {
+		// x.Invoker is verified; x.Args is the rest of the line.
+		x.Reply(ctx, e2e.MessagePayload{
+			Text: "@" + x.Invoker + " wants to deploy to **" + x.Args + "**",
+			UI: &e2e.UI{Buttons: []e2e.UIButton{
+				{ID: "approve", Label: "Approve", Style: "primary"},
+				{ID: "deny", Label: "Deny", Style: "danger", Confirm: "Deny this deploy?"},
+			}},
+		})
+	},
+	Interaction: func(x *client.InteractionCtx) {
+		x.Update(ctx, "✅ "+x.Action+" by @"+x.Invoker, nil)
+	},
+})
+```
+
+`x.Respond(ctx, text, true)` answers only the sender. A complete example with `/roll`, `/whoami` and `/deploy` is in [`examples/commandbot`](https://github.com/hytte-chat/hytte-bot/tree/main/examples/commandbot).
+
+The server sees each bot's command list, and who sent a command or click to which bot, when, and how big it was. It can't read the command, its arguments or which button was clicked.
+
 ## Building your own Go client (`pkg/client`, `pkg/e2e`)
 
 hytte exposes its pure-Go cryptography and high-level client SDK directly from the core module:
@@ -100,5 +136,5 @@ import (
 ```
 
 - `pkg/e2e`: byte-for-byte compatible with the browser's `e2e.js` (verified by shared cross-language golden vectors).
-- `pkg/client`: password + TOTP or bot-token auth, reconnecting WebSocket, automatic channel key unwrap/rotation/sharing, TOFU key pinning, messages, threads, reactions, polls, and encrypted files.
+- `pkg/client`: password + TOTP or bot-token auth, reconnecting WebSocket, automatic channel key unwrap/rotation/sharing, TOFU key pinning, messages, threads, reactions, polls, encrypted files, quote-replies and forwards, scheduled messages, user groups, the synced sidebar layout, and bot commands and buttons (both the bot's side and the person's side).
 - `pkg/update`: signed GitHub Releases self-updater (Ed25519 + SHA-256) used by `hytte --update`, `hytte-tui --update`, and `hytte-bot --update`.

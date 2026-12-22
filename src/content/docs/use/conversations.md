@@ -1,6 +1,6 @@
 ---
 title: Channels and DMs
-description: Public and private channels, direct messages and group conversations.
+description: Public and private channels, direct messages, group conversations, favourites and sidebar sections.
 ---
 
 hytte has four kinds of conversations. All of them are end-to-end encrypted in the same way. There is no unencrypted mode and no switch for it.
@@ -25,6 +25,14 @@ The `⋯` menu in the header has **Set topic**, **Invite people** (private chann
 ## Direct messages and groups
 
 Click a person under *People*, or use the `+` next to *Direct messages* and pick up to 8 others for a group. The header of a 1:1 DM has the [safety number](/security/safety-numbers/) for that person.
+
+## Favourites and sections
+
+Star a conversation (☆ in its header, its `⋯` menu, or right-click it in the sidebar) to pin it to **Favourites** at the top of the sidebar.
+
+To group conversations your own way, create sections: right-click a conversation (or use its `⋯` menu) → **Move to section… → New section…**, or right-click the sidebar → **New section…**. Each section can be renamed, sorted (*your order*, *A–Z* or *recent activity*), moved up or down, and deleted; its conversations then go back to *Channels* or *Direct messages*. Drag conversations between sections, or within a section in your own order. Every section, *Channels* and *Direct messages* included, can be collapsed. A conversation is in one section at most.
+
+The layout is encrypted to your own key and synced to your other devices, including [`hytte-tui`](/use/tui/). The server sees only its size and when it changes. If you change it on two devices at the same time, both changes are kept.
 
 ## How keys reach new members
 
