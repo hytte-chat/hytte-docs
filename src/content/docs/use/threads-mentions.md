@@ -31,12 +31,21 @@ Type `@` and pick someone from the list. Mentioning someone highlights the messa
 | `@name` | That person |
 | `@channel`, `@all` | Everyone in the conversation |
 | `@here` | Everyone in the conversation who is active right now |
+| `@group` | The members of a [user group](#user-groups) who are in the conversation |
 
-You confirm `@channel`, `@all` and `@here` before sending in conversations with more than 10 members. An admin can let only admins notify everyone (*Admin → Settings*). Other people's broadcast mentions are then shown but don't notify.
+You confirm `@channel`, `@all` and `@here` before sending in conversations with more than 10 members, and a group mention when it reaches more than 10 people. An admin can let only admins notify everyone (*Admin → Settings*). Other people's broadcast mentions are then shown but don't notify.
 
 :::note[Mentions are decided on your device]
 The server can't read messages, so it doesn't know who was mentioned. Each person's browser decrypts the message and decides whether it mentions them, the same way it handles [keywords](/use/notifications/#keywords).
 :::
+
+## User groups
+
+A user group gives a team a handle, such as `@backend`, so you can mention everyone in it at once. Group mentions show up in the `@` suggestions with how many people they'd reach in the current conversation. For each member who is in that conversation, a group mention counts exactly like a personal mention: it highlights the message, notifies them and makes them follow the thread. Members who aren't in the conversation aren't told.
+
+Open **User groups** in your user menu to see every group, its members and its description. Click a group mention in a message for the same card, with **Mention** and **Leave**. Who may create groups is an [admin setting](/admin/panel/#settings) (admins only, by default). A group's creator and admins can rename it, change its description and members, or delete it; anyone can leave a group. Admins manage all groups in **Admin → Groups**.
+
+Handles are 1–32 letters, digits, `_` or `-`, can't be the same as a username, and can't be changed later, so older messages keep pointing at the right group. The server knows each group's name and members. As with personal mentions, it can't see when a group is mentioned.
 
 ## Presence and typing
 

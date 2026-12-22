@@ -48,6 +48,10 @@ Resolving a report removes the reported text and ciphertext snapshot from it; th
 
 Admins can also delete any message directly in conversations they belong to.
 
+## Groups
+
+Lists every [user group](/use/threads-mentions/#user-groups) with its handle, name, description and members. Admins can create, edit and delete any group and change its members, whatever the *User groups* setting says. Every change is recorded in the audit log.
+
 ## Bots, Storage & Backups
 
 - **Bots:** Create scoped E2E bot accounts, assign channels, and issue or revoke bearer tokens. See [Bots and webhooks (hytte-bot)](/admin/bots/).
@@ -65,6 +69,7 @@ Admins can also delete any message directly in conversations they belong to.
 | **Two-factor authentication** | *Optional* · *Required* | Optional |
 | **Concurrent sessions** | *Multi-device allowed* · *Single session only* | Multi-device allowed |
 | **Disposable rooms (`/room`)** | *Members only* · *Anyone with link* · *Disabled* | Members only |
+| **User groups** | *Admins only* · *Everyone* (who may create [user groups](/use/threads-mentions/#user-groups)) | Admins only |
 | **`@channel`, `@all`, `@here`** | *Everyone* · *Admins only* | Everyone |
 | **Pinning messages** | *Everyone* · *Admins only* | Everyone |
 | **Custom server emoji** | *Admins only* · *Everyone* | Admins only |

@@ -46,7 +46,11 @@ Metadata isn't encrypted. The server knows:
 
 - **accounts**: usernames, profiles (full name, nickname, picture), optional email addresses (visible only to the user and admins, with verification state), roles, when accounts were created, and two-factor settings;
 - **conversations**: channel names and topics, who is a member of what, who created what;
+- **user groups**: their handles, names, descriptions and members (but not when a group is mentioned);
 - **activity**: who sent a message to which conversation and when, message sizes, edits and deletions, which messages are thread replies to which, how many reactions of the same (unknown) kind a message has, presence and typing, read positions;
+- **scheduled messages**: for each one, which conversation (and thread) it's for, when it's due, its size and whether it failed;
+- **your sidebar layout**: only its size and when it changes (favourites and sections are encrypted to your own key);
+- **bots**: each bot's list of slash commands, and who sent a command or a button click to which bot, when, and how big it was (not the command, its arguments or the button);
 - **files**: sizes and upload times, but not names or types;
 - **link previews**: the URLs whose previews someone requested, and who asked ([details](/use/link-previews/#how-it-stays-private));
 - **GIFs**: `/giphy` search terms;
@@ -58,4 +62,4 @@ Admins act on this metadata. They can delete messages and channels without readi
 
 ## What stays only on your device
 
-Message text, file contents and names, reactions (which emoji), link preview contents, your notification keywords, your search index, which people you have verified, and your private keys. The server stores the keywords and private keys only in encrypted form.
+Message text, file contents and names, reactions (which emoji), link preview contents, the text of scheduled messages, your favourites and sidebar sections, slash command arguments and button clicks, your notification keywords, your search index, which people you have verified, and your private keys. The server stores the keywords and private keys only in encrypted form.

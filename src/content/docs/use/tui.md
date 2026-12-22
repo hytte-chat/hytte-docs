@@ -56,8 +56,34 @@ Press `Esc` to switch from the composer to vim-style navigation, and `i` to retu
 | `y` / `Y` / `J` / `L` | Copy permalink / plaintext / jump mark / open URL in browser |
 | `o` | Open folder picker to decrypt & save attachment |
 | `p` | Decrypt & play video/audio (`mpv`/`ffplay`/`vlc`) or view image externally |
-| `1`–`9` | Vote on the selected encrypted poll |
+| `1`–`9` | Vote on the selected poll, or run that action of a bot message |
+| `Q` | Quote-reply to the selected message (then type; `Esc` cancels) |
 | `?` / `q` | Show all shortcuts / quit (in `NORMAL` mode) |
+
+### Sidebar (`Tab` to focus it)
+
+| Key | Action |
+|---|---|
+| `f` | Add or remove the conversation from Favourites |
+| `m` | Move the conversation to a section, or a new one |
+| `K` / `J` | Move it up / down in a section in your own order |
+| `S` | Manage sections: `n` new, `r` rename, `s` sort (your order, A–Z, recent), `K`/`J` reorder, `d` delete |
+
+Favourites and sections are the same as in the web app and stay in sync with it. Collapsed sections are shown expanded in the TUI.
+
+### Commands
+
+| Command | Action |
+|---|---|
+| `/schedule <when> <text>` | Schedule a message for this conversation or thread. *when*: `in 30m`, `in 2h`, `15:30`, `9am`, `tomorrow`, `tomorrow 14:00`, `mon 9:00`, `2027-01-05 08:00` |
+| `/scheduled` | Your scheduled messages: `s` send now, `r` reschedule, `e` edit, `x` cancel |
+| `/fav`, `/move`, `/sections` | Favourite or move the open conversation, manage sections |
+| `/<command>` | Run a bot's slash command (`Tab` completes, `/name@bot` when names clash) |
+| `/act N` | Run button or menu option *N* of the selected bot message |
+| `/dismiss` | Hide bot replies that only you see |
+| `/poll "Q" "A" "B"`, `/dm <user>`, `/react`, `/upload`, `/download`, `/search`, `/verify`, `/logout` | As in the help (`?`) |
+
+Quote-replies show as `│ @alice: excerpt` above the reply, forwards as *↪ Forwarded from @alice*, and voice messages as `🎤 Voice message 0:42` (`p` plays, `o` saves). Mentions of a [user group](/use/threads-mentions/#user-groups) you're in are marked `@ you` and notify you. Recording voice messages is web-only.
 
 ## Inline images & clickable links
 
